@@ -1,0 +1,151 @@
+{
+  "suite": "full_ortho_lora",
+  "model_name": "roberta-base",
+  "output_root": "F:\\skills安装\\sample-wise-lora-mtl\\results\\m1\\full_background_20260623_005256",
+  "seed": 0,
+  "epochs": 10,
+  "steps_per_epoch": null,
+  "batch_size": 32,
+  "eval_batch_size": 64,
+  "max_length": 128,
+  "max_train_samples_per_task": null,
+  "max_eval_samples_per_task": null,
+  "learning_rate": 0.0005,
+  "lora_alpha": 16,
+  "lora_dropout": 0.1,
+  "ranks": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "include_single": true,
+  "include_pcgrad": false,
+  "include_sampleguard": true,
+  "sampleguard_samples_per_task": 32,
+  "sampleguard_beta": 0.9,
+  "sampleguard_tau": 0.0,
+  "sampleguard_rho": 0.5,
+  "sampleguard_gamma": 1.0,
+  "sampleguard_mode": "hard",
+  "stop_on_failure": true,
+  "dry_run": false,
+  "log_every": 100,
+  "cpu": false,
+  "runs": [
+    {
+      "run_id": "ORIG_SINGLE_MNLI_R8",
+      "method": "single",
+      "tasks": [
+        "mnli"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_SINGLE_QQP_R8",
+      "method": "single",
+      "tasks": [
+        "qqp"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_SINGLE_SST2_R8",
+      "method": "single",
+      "tasks": [
+        "sst2"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_JOINT_R4",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 4
+    },
+    {
+      "run_id": "ORIG_ORTHO_R4",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 4
+    },
+    {
+      "run_id": "ORIG_JOINT_R8",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_ORTHO_R8",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_JOINT_R16",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 16
+    },
+    {
+      "run_id": "ORIG_ORTHO_R16",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 16
+    },
+    {
+      "run_id": "ORIG_JOINT_R32",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 32
+    },
+    {
+      "run_id": "ORIG_ORTHO_R32",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 32
+    },
+    {
+      "run_id": "OURS_SAMPLEGUARD_R8",
+      "method": "sampleguard",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    }
+  ]
+}

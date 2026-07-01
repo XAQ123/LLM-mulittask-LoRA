@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "average_primary": 0.8736627610799796,
+    "worst_primary": 0.8736627610799796
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.8736627610799796,
+      "f1": 0.0,
+      "primary": 0.8736627610799796,
+      "loss": 0.36959513804161703,
+      "n_eval": 9815.0
+    }
+  }
+}
+Wrote F:\skills°²×°\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_MNLI_R8\metrics.json

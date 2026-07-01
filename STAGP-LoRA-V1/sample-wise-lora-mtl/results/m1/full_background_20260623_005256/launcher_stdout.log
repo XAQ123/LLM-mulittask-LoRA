@@ -1,0 +1,350 @@
+[ORIG_SINGLE_MNLI_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_MNLI_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method single --tasks mnli --lora-rank 8
+{
+  "run_id": "ORIG_SINGLE_MNLI_R8",
+  "status": "DONE",
+  "method": "single",
+  "tasks": [
+    "mnli"
+  ],
+  "rank": 8,
+  "average_primary": 0.8736627610799796,
+  "worst_primary": 0.8736627610799796,
+  "per_task": {
+    "mnli": 0.8736627610799796
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_SINGLE_QQP_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_QQP_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method single --tasks qqp --lora-rank 8
+{
+  "run_id": "ORIG_SINGLE_QQP_R8",
+  "status": "DONE",
+  "method": "single",
+  "tasks": [
+    "qqp"
+  ],
+  "rank": 8,
+  "average_primary": 0.8718943078743263,
+  "worst_primary": 0.8718943078743263,
+  "per_task": {
+    "qqp": 0.8718943078743263
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_SINGLE_SST2_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_SST2_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method single --tasks sst2 --lora-rank 8
+{
+  "run_id": "ORIG_SINGLE_SST2_R8",
+  "status": "DONE",
+  "method": "single",
+  "tasks": [
+    "sst2"
+  ],
+  "rank": 8,
+  "average_primary": 0.9334862385321101,
+  "worst_primary": 0.9334862385321101,
+  "per_task": {
+    "sst2": 0.9334862385321101
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_JOINT_R4] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_JOINT_R4 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method joint --tasks mnli qqp sst2 --lora-rank 4
+{
+  "run_id": "ORIG_JOINT_R4",
+  "status": "DONE",
+  "method": "joint",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 4,
+  "average_primary": 0.8762273963464811,
+  "worst_primary": 0.8344181202811768,
+  "per_task": {
+    "mnli": 0.8538970962812023,
+    "qqp": 0.8344181202811768,
+    "sst2": 0.9403669724770642
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_ORTHO_R4] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_ORTHO_R4 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method ortho_lora --tasks mnli qqp sst2 --lora-rank 4
+{
+  "run_id": "ORIG_ORTHO_R4",
+  "status": "DONE",
+  "method": "ortho_lora",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 4,
+  "average_primary": 0.8761348825000991,
+  "worst_primary": 0.8353110863436701,
+  "per_task": {
+    "mnli": 0.8504330106979113,
+    "qqp": 0.8353110863436701,
+    "sst2": 0.9426605504587156
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_JOINT_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_JOINT_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method joint --tasks mnli qqp sst2 --lora-rank 8
+{
+  "run_id": "ORIG_JOINT_R8",
+  "status": "DONE",
+  "method": "joint",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 8,
+  "average_primary": 0.8774181819770401,
+  "worst_primary": 0.8393931467433953,
+  "per_task": {
+    "mnli": 0.8559347936831381,
+    "qqp": 0.8393931467433953,
+    "sst2": 0.9369266055045872
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_ORTHO_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_ORTHO_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method ortho_lora --tasks mnli qqp sst2 --lora-rank 8
+{
+  "run_id": "ORIG_ORTHO_R8",
+  "status": "DONE",
+  "method": "ortho_lora",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 8,
+  "average_primary": 0.8815162287884943,
+  "worst_primary": 0.8400416829490687,
+  "per_task": {
+    "mnli": 0.8572592969943963,
+    "qqp": 0.8400416829490687,
+    "sst2": 0.9472477064220184
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_JOINT_R16] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_JOINT_R16 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method joint --tasks mnli qqp sst2 --lora-rank 16
+{
+  "run_id": "ORIG_JOINT_R16",
+  "status": "DONE",
+  "method": "joint",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 16,
+  "average_primary": 0.8819555755262266,
+  "worst_primary": 0.8396016249508583,
+  "per_task": {
+    "mnli": 0.8578706062149771,
+    "qqp": 0.8396016249508583,
+    "sst2": 0.948394495412844
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_ORTHO_R16] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_ORTHO_R16 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method ortho_lora --tasks mnli qqp sst2 --lora-rank 16
+{
+  "run_id": "ORIG_ORTHO_R16",
+  "status": "DONE",
+  "method": "ortho_lora",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 16,
+  "average_primary": 0.8779318977898626,
+  "worst_primary": 0.8383848356204956,
+  "per_task": {
+    "mnli": 0.8538970962812023,
+    "qqp": 0.8383848356204956,
+    "sst2": 0.9415137614678899
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_JOINT_R32] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_JOINT_R32 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method joint --tasks mnli qqp sst2 --lora-rank 32
+{
+  "run_id": "ORIG_JOINT_R32",
+  "status": "DONE",
+  "method": "joint",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 32,
+  "average_primary": 0.8812794196290229,
+  "worst_primary": 0.8425417972831766,
+  "per_task": {
+    "mnli": 0.8563423331635253,
+    "qqp": 0.8425417972831766,
+    "sst2": 0.944954128440367
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[ORIG_ORTHO_R32] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_ORTHO_R32 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method ortho_lora --tasks mnli qqp sst2 --lora-rank 32
+{
+  "run_id": "ORIG_ORTHO_R32",
+  "status": "DONE",
+  "method": "ortho_lora",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 32,
+  "average_primary": 0.881153834165925,
+  "worst_primary": 0.8440510793951468,
+  "per_task": {
+    "mnli": 0.8567498726439123,
+    "qqp": 0.8440510793951468,
+    "sst2": 0.9426605504587156
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  }
+}
+[OURS_SAMPLEGUARD_R8] C:\Users\22156\Miniconda3\envs\llama\python.exe F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py --model-name roberta-base --output-dir F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\OURS_SAMPLEGUARD_R8 --seed 0 --epochs 10 --batch-size 32 --eval-batch-size 64 --max-length 128 --learning-rate 0.0005 --lora-alpha 16 --lora-dropout 0.1 --log-every 100 --method sampleguard --tasks mnli qqp sst2 --lora-rank 8 --sampleguard-samples-per-task 32 --sampleguard-beta 0.9 --sampleguard-tau 0.0 --sampleguard-rho 0.5 --sampleguard-gamma 1.0 --sampleguard-mode hard
+{
+  "run_id": "OURS_SAMPLEGUARD_R8",
+  "status": "DONE",
+  "method": "sampleguard",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "rank": 8,
+  "average_primary": 0.8816401315223764,
+  "worst_primary": 0.8468368115847066,
+  "per_task": {
+    "mnli": 0.8600101884870097,
+    "qqp": 0.8468368115847066,
+    "sst2": 0.9380733944954128
+  },
+  "sampleguard": {
+    "samples_per_task": 32,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.75344441574098,
+    "conflicts_per_sample": 1.0136836343732896,
+    "considered_samples": 4041324
+  }
+}
+Wrote F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\suite_summary.json
+Wrote F:\skills安装\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_latest_summary.json

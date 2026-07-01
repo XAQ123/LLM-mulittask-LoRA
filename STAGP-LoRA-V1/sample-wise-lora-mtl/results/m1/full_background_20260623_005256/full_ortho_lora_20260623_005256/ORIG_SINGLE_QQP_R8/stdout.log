@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "average_primary": 0.8718943078743263,
+    "worst_primary": 0.8718943078743263
+  },
+  "metrics": {
+    "qqp": {
+      "accuracy": 0.9035864457086322,
+      "f1": 0.8718943078743263,
+      "primary": 0.8718943078743263,
+      "loss": 0.2442418770522728,
+      "n_eval": 40430.0
+    }
+  }
+}
+Wrote F:\skills°²×°\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_QQP_R8\metrics.json

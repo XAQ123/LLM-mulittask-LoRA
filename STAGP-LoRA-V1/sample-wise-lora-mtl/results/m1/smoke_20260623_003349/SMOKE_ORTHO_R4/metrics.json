@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-06-23T00:41:01",
+  "method": "ortho_lora",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "model_name": "hf-internal-testing/tiny-random-roberta",
+  "device": "cuda",
+  "seed": 0,
+  "lora": {
+    "rank": 4,
+    "alpha": 16,
+    "dropout": 0.1,
+    "target_modules": [
+      "query",
+      "value"
+    ]
+  },
+  "train": {
+    "epochs": 1,
+    "steps_per_epoch": 2,
+    "total_steps": 2,
+    "batch_size_per_task": 4,
+    "learning_rate": 0.0005,
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_train_samples_per_task": 32,
+    "trainable_parameters": 2791
+  },
+  "sampleguard": {
+    "samples_per_task": 4,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "projection_ratio": 0.0,
+    "conflicts_per_sample": 0.0,
+    "considered_samples": 0
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.25,
+      "f1": 0.0,
+      "primary": 0.25,
+      "loss": 1.2930265665054321,
+      "n_eval": 32.0
+    },
+    "qqp": {
+      "accuracy": 0.3125,
+      "f1": 0.47619047619047616,
+      "primary": 0.47619047619047616,
+      "loss": 0.7089990228414536,
+      "n_eval": 32.0
+    },
+    "sst2": {
+      "accuracy": 0.4375,
+      "f1": 0.0,
+      "primary": 0.4375,
+      "loss": 0.9593135416507721,
+      "n_eval": 32.0
+    }
+  },
+  "aggregate": {
+    "average_primary": 0.3878968253968254,
+    "worst_primary": 0.25
+  },
+  "history": [
+    {
+      "step": 0,
+      "loss": 0.7322414716084799,
+      "task_losses": {
+        "mnli": 0.8936809301376343,
+        "qqp": 0.7425786852836609,
+        "sst2": 0.5604647994041443
+      },
+      "lr": 0.00025,
+      "task_conflicts": 3.0
+    },
+    {
+      "step": 1,
+      "loss": 0.9665165742238363,
+      "task_losses": {
+        "mnli": 0.9689807891845703,
+        "qqp": 0.7522852420806885,
+        "sst2": 1.17828369140625
+      },
+      "lr": 0.0,
+      "task_conflicts": 6.0
+    }
+  ]
+}

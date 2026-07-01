@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 713, in <module>
+    main()
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 707, in main
+    payload = train(args)
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 514, in train
+    train_loaders, eval_loaders = build_dataloaders(
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 127, in build_dataloaders
+    train_ds = tokenize_glue_dataset(
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 92, in tokenize_glue_dataset
+    raw = load_dataset("glue", task, split=split)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1698, in load_dataset
+    builder_instance = load_dataset_builder(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1325, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1217, in dataset_module_factory
+    raise e1 from None
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1192, in dataset_module_factory
+    ).get_module()
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 608, in get_module
+    standalone_yaml_path = cached_path(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\utils\file_utils.py", line 180, in cached_path
+    ).resolve_path(url_or_filename)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\hf_file_system.py", line 305, in resolve_path
+    parsed = parse_hf_uri(f"{constants.HF_PROTOCOL}{path}")
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\utils\_hf_uris.py", line 317, in parse_hf_uri
+    return _parse_repo_body(location, type_, raw=raw)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\utils\_hf_uris.py", line 615, in _parse_repo_body
+    raise HfUriError(uri=raw, msg=f"Repository id must be 'namespace/name', got '{repo_id}'.")
+huggingface_hub.errors.HfUriError: Invalid HF URI 'hf://datasets/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/.huggingface.yaml'. Repository id must be 'namespace/name', got 'glue'.

@@ -1,0 +1,89 @@
+[
+  {
+    "run_id": "ORIG_JOINT_R8",
+    "status": "DONE",
+    "method": "joint",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 8,
+    "average_primary": 0.296875,
+    "worst_primary": 0.0,
+    "per_task": {
+      "mnli": 0.4140625,
+      "qqp": 0.0,
+      "sst2": 0.4765625
+    },
+    "sampleguard": {
+      "samples_per_task": 4,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.0,
+      "conflicts_per_sample": 0.0,
+      "considered_samples": 0
+    }
+  },
+  {
+    "run_id": "ORIG_ORTHO_R8",
+    "status": "DONE",
+    "method": "ortho_lora",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 8,
+    "average_primary": 0.296875,
+    "worst_primary": 0.0,
+    "per_task": {
+      "mnli": 0.4140625,
+      "qqp": 0.0,
+      "sst2": 0.4765625
+    },
+    "sampleguard": {
+      "samples_per_task": 4,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.0,
+      "conflicts_per_sample": 0.0,
+      "considered_samples": 0
+    }
+  },
+  {
+    "run_id": "OURS_SAMPLEGUARD_R8",
+    "status": "DONE",
+    "method": "sampleguard",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 8,
+    "average_primary": 0.296875,
+    "worst_primary": 0.0,
+    "per_task": {
+      "mnli": 0.4140625,
+      "qqp": 0.0,
+      "sst2": 0.4765625
+    },
+    "sampleguard": {
+      "samples_per_task": 4,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.7229166666666667,
+      "conflicts_per_sample": 1.0166666666666666,
+      "considered_samples": 480
+    }
+  }
+]

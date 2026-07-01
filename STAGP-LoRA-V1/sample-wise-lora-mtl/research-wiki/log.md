@@ -1,0 +1,33 @@
+# Research Wiki Log
+
+_Append-only timeline._
+- `2026-06-16T14:56:43Z` Wiki initialized
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:yang2026_disentangling_task_conflicts (arxiv:2601.09684)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:hu2021_lora_lowrank_adaptation (arxiv:2106.09685)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:yu2020_gradient_surgery_multitask (arxiv:2001.06782)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:liu2021_conflictaverse_gradient_descent (arxiv:2110.14048)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:sener2018_multitask_learning_multiobjective (arxiv:1810.04650)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:chen2017_gradnorm_gradient_normalization (arxiv:1711.02257)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:wang2022_supernaturalinstructions_generalization_declarative (arxiv:2204.07705)
+- `2026-06-16T15:11:27Z` ingest_paper: ingested paper:wei2021_finetuned_language_models (arxiv:2109.01652)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:longpre2023_flan_collection_designing (arxiv:2301.13688)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:sanh2021_multitask_prompted_training (arxiv:2110.08207)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:srivastava2022_beyond_imitation_game (arxiv:2206.04615)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:koh2017_understanding_blackbox_predictions (arxiv:1703.04730)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:pruthi2020_estimating_training_data (arxiv:2002.08484)
+- `2026-06-16T15:11:28Z` ingest_paper: ingested paper:park2023_trak_attributing_model (arxiv:2303.14186)
+- `2026-06-16T15:14:24Z` Created SampleGuard-LoRA feasibility brief, method plan, experiment plan, paper scaffold, and wiki nodes.
+- `2026-06-16T15:18:26Z` Added Chinese narrative report for ARIS paper-writing handoff.
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:xia2024_less_selecting_influential (arxiv:2402.04333)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:min2026_gist_targeted_data (arxiv:2602.18584)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:yuan2026_uncertaintyaware_gradient_signaltonoise (arxiv:2601.13697)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:cheng2025_metalora_dataefficient_multitask (arxiv:2510.11598)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:wang2023_demystifying_instruction_mixing (arxiv:2312.10793)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:zhang2025_mazo_masked_zerothorder (arxiv:2502.11513)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:li2025_gradientadaptive_policy_optimization (arxiv:2507.01915)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:liang2025_lorasculpt_sculpting_lora (arxiv:2503.16843)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:limarenko2025_gcond_gradient_conflict (arxiv:2509.07252)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:deng2024_influential_language_data (arxiv:2410.16710)
+- `2026-06-16T15:32:48Z` ingest_paper: ingested paper:gu2024_data_selection_optimal (arxiv:2410.07064)
+- `2026-06-16T15:38:00Z` ARIS round 1: added incremental literature, novelty report, claim-driven experiment plan, tracker, and claim page.
+- `2026-06-17T01:05:59Z` M0 sanity passed: per-example gradient, guarded projection constraints, and toy runtime profile completed.

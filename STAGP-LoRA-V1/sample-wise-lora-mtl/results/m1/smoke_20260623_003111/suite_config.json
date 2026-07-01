@@ -1,0 +1,67 @@
+{
+  "suite": "smoke",
+  "model_name": "hf-internal-testing/tiny-random-roberta",
+  "output_root": "F:\\skills安装\\sample-wise-lora-mtl\\results\\m1",
+  "seed": 0,
+  "epochs": 1,
+  "steps_per_epoch": null,
+  "batch_size": 4,
+  "eval_batch_size": 8,
+  "max_length": 128,
+  "max_train_samples_per_task": null,
+  "max_eval_samples_per_task": null,
+  "learning_rate": 0.0005,
+  "lora_alpha": 16,
+  "lora_dropout": 0.1,
+  "ranks": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "include_single": true,
+  "include_pcgrad": false,
+  "include_sampleguard": true,
+  "sampleguard_samples_per_task": 32,
+  "sampleguard_beta": 0.9,
+  "sampleguard_tau": 0.0,
+  "sampleguard_rho": 0.5,
+  "sampleguard_gamma": 1.0,
+  "sampleguard_mode": "hard",
+  "stop_on_failure": false,
+  "dry_run": true,
+  "log_every": 100,
+  "cpu": false,
+  "runs": [
+    {
+      "run_id": "SMOKE_JOINT_R4",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 4
+    },
+    {
+      "run_id": "SMOKE_ORTHO_R4",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 4
+    },
+    {
+      "run_id": "SMOKE_SAMPLEGUARD_R4",
+      "method": "sampleguard",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 4
+    }
+  ]
+}

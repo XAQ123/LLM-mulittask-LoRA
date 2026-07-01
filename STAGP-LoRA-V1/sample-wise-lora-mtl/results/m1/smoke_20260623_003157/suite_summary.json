@@ -1,0 +1,14 @@
+[
+  {
+    "run_id": "SMOKE_JOINT_R4",
+    "status": "FAILED:1"
+  },
+  {
+    "run_id": "SMOKE_ORTHO_R4",
+    "status": "FAILED:1"
+  },
+  {
+    "run_id": "SMOKE_SAMPLEGUARD_R4",
+    "status": "FAILED:1"
+  }
+]

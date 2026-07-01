@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "average_primary": 0.9334862385321101,
+    "worst_primary": 0.9334862385321101
+  },
+  "metrics": {
+    "sst2": {
+      "accuracy": 0.9334862385321101,
+      "f1": 0.0,
+      "primary": 0.9334862385321101,
+      "loss": 0.28305803585265366,
+      "n_eval": 872.0
+    }
+  }
+}
+Wrote F:\skills°²×°\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_SINGLE_SST2_R8\metrics.json

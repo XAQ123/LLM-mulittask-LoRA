@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/87 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 87/87 [00:00<00:00, 86964.84it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: hf-internal-testing/tiny-random-roberta
+Key                        | Status     |  | 
+---------------------------+------------+--+-
+qa_outputs.bias            | UNEXPECTED |  | 
+classifier.dense.bias      | UNEXPECTED |  | 
+lm_head.bias               | UNEXPECTED |  | 
+lm_head.layer_norm.bias    | UNEXPECTED |  | 
+lm_head.dense.bias         | UNEXPECTED |  | 
+lm_head.decoder.weight     | UNEXPECTED |  | 
+lm_head.dense.weight       | UNEXPECTED |  | 
+qa_outputs.weight          | UNEXPECTED |  | 
+lm_head.decoder.bias       | UNEXPECTED |  | 
+classifier.out_proj.weight | UNEXPECTED |  | 
+classifier.weight          | UNEXPECTED |  | 
+lm_head.layer_norm.weight  | UNEXPECTED |  | 
+classifier.dense.weight    | UNEXPECTED |  | 
+classifier.out_proj.bias   | UNEXPECTED |  | 
+classifier.bias            | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ortho_lora:train:   0%|          | 0/2 [00:00<?, ?it/s]ortho_lora:train:   0%|          | 0/2 [00:00<?, ?it/s, loss=0.7322, lr=2.50e-04]ortho_lora:train:  50%|¨€¨€¨€¨€¨€     | 1/2 [00:00<00:00,  2.93it/s, loss=0.7322, lr=2.50e-04]ortho_lora:train:  50%|¨€¨€¨€¨€¨€     | 1/2 [00:00<00:00,  2.93it/s, loss=0.9665, lr=0.00e+00]ortho_lora:train: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 2/2 [00:00<00:00,  5.28it/s, loss=0.9665, lr=0.00e+00]

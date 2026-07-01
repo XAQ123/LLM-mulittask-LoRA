@@ -1,0 +1,30 @@
+{
+  "aggregate": {
+    "average_primary": 0.296875,
+    "worst_primary": 0.0
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.4140625,
+      "f1": 0.0,
+      "primary": 0.4140625,
+      "loss": 1.0901408046483994,
+      "n_eval": 128.0
+    },
+    "qqp": {
+      "accuracy": 0.71875,
+      "f1": 0.0,
+      "primary": 0.0,
+      "loss": 0.6800172179937363,
+      "n_eval": 128.0
+    },
+    "sst2": {
+      "accuracy": 0.4765625,
+      "f1": 0.0,
+      "primary": 0.4765625,
+      "loss": 0.7040161266922951,
+      "n_eval": 128.0
+    }
+  }
+}
+Wrote results\m1\pilot_roberta\full_ortho_lora_20260623_005015\ORIG_JOINT_R8\metrics.json

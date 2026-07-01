@@ -1,0 +1,89 @@
+[
+  {
+    "run_id": "SMOKE_JOINT_R4",
+    "status": "DONE",
+    "method": "joint",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 4,
+    "average_primary": 0.3878968253968254,
+    "worst_primary": 0.25,
+    "per_task": {
+      "mnli": 0.25,
+      "qqp": 0.47619047619047616,
+      "sst2": 0.4375
+    },
+    "sampleguard": {
+      "samples_per_task": 4,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.0,
+      "conflicts_per_sample": 0.0,
+      "considered_samples": 0
+    }
+  },
+  {
+    "run_id": "SMOKE_ORTHO_R4",
+    "status": "DONE",
+    "method": "ortho_lora",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 4,
+    "average_primary": 0.3878968253968254,
+    "worst_primary": 0.25,
+    "per_task": {
+      "mnli": 0.25,
+      "qqp": 0.47619047619047616,
+      "sst2": 0.4375
+    },
+    "sampleguard": {
+      "samples_per_task": 4,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.0,
+      "conflicts_per_sample": 0.0,
+      "considered_samples": 0
+    }
+  },
+  {
+    "run_id": "SMOKE_SAMPLEGUARD_R4",
+    "status": "DONE",
+    "method": "sampleguard",
+    "tasks": [
+      "mnli",
+      "qqp",
+      "sst2"
+    ],
+    "rank": 4,
+    "average_primary": 0.3878968253968254,
+    "worst_primary": 0.25,
+    "per_task": {
+      "mnli": 0.25,
+      "qqp": 0.47619047619047616,
+      "sst2": 0.4375
+    },
+    "sampleguard": {
+      "samples_per_task": 32,
+      "tau": 0.0,
+      "rho": 0.5,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "mode": "hard",
+      "projection_ratio": 0.625,
+      "conflicts_per_sample": 0.8333333333333334,
+      "considered_samples": 48
+    }
+  }
+]

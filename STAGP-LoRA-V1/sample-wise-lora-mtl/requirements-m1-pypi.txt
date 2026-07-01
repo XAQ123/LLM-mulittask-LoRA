@@ -1,0 +1,14 @@
+# M1 controlled-experiment dependencies installed from PyPI after torch works.
+#
+# Install torch first with scripts/setup_m1_env.ps1, then:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements-m1-pypi.txt
+
+transformers
+datasets
+peft
+accelerate
+evaluate
+scikit-learn
+tqdm
+pyyaml
+

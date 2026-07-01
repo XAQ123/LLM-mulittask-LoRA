@@ -1,0 +1,30 @@
+{
+  "aggregate": {
+    "average_primary": 0.8761348825000991,
+    "worst_primary": 0.8353110863436701
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.8504330106979113,
+      "f1": 0.0,
+      "primary": 0.8504330106979113,
+      "loss": 0.3875114122381458,
+      "n_eval": 9815.0
+    },
+    "qqp": {
+      "accuracy": 0.875735839722978,
+      "f1": 0.8353110863436701,
+      "primary": 0.8353110863436701,
+      "loss": 0.2812846848340351,
+      "n_eval": 40430.0
+    },
+    "sst2": {
+      "accuracy": 0.9426605504587156,
+      "f1": 0.0,
+      "primary": 0.9426605504587156,
+      "loss": 0.2085493906800236,
+      "n_eval": 872.0
+    }
+  }
+}
+Wrote F:\skills°²×°\sample-wise-lora-mtl\results\m1\full_background_20260623_005256\full_ortho_lora_20260623_005256\ORIG_ORTHO_R4\metrics.json

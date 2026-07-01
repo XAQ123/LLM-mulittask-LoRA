@@ -1,0 +1,37 @@
+C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\file_download.py:137: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\22156\.cache\huggingface\hub\models--hf-internal-testing--tiny-random-roberta. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\file_download.py:137: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\22156\.cache\huggingface\hub\datasets--glue. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Traceback (most recent call last):
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 713, in <module>
+    main()
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 707, in main
+    payload = train(args)
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 514, in train
+    train_loaders, eval_loaders = build_dataloaders(
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 127, in build_dataloaders
+    train_ds = tokenize_glue_dataset(
+  File "F:\skills安装\sample-wise-lora-mtl\experiments\m1\train_glue_lora.py", line 92, in tokenize_glue_dataset
+    raw = load_dataset("glue", task, split=split)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1698, in load_dataset
+    builder_instance = load_dataset_builder(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1325, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1217, in dataset_module_factory
+    raise e1 from None
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 1192, in dataset_module_factory
+    ).get_module()
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\load.py", line 608, in get_module
+    standalone_yaml_path = cached_path(
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\datasets\utils\file_utils.py", line 180, in cached_path
+    ).resolve_path(url_or_filename)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\hf_file_system.py", line 305, in resolve_path
+    parsed = parse_hf_uri(f"{constants.HF_PROTOCOL}{path}")
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\utils\_hf_uris.py", line 317, in parse_hf_uri
+    return _parse_repo_body(location, type_, raw=raw)
+  File "C:\Users\22156\Miniconda3\envs\llama\lib\site-packages\huggingface_hub\utils\_hf_uris.py", line 615, in _parse_repo_body
+    raise HfUriError(uri=raw, msg=f"Repository id must be 'namespace/name', got '{repo_id}'.")
+huggingface_hub.errors.HfUriError: Invalid HF URI 'hf://datasets/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/.huggingface.yaml'. Repository id must be 'namespace/name', got 'glue'.

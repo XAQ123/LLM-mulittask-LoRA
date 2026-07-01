@@ -1,0 +1,238 @@
+{
+  "timestamp": "2026-06-24T10:19:47",
+  "method": "sampleguard_calibrated",
+  "tasks": [
+    "mnli",
+    "qqp",
+    "sst2"
+  ],
+  "model_name": "roberta-base",
+  "device": "cuda",
+  "seed": 0,
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.1,
+    "target_modules": [
+      "query",
+      "value"
+    ]
+  },
+  "train": {
+    "epochs": 1,
+    "steps_per_epoch": 1000,
+    "total_steps": 1000,
+    "batch_size_per_task": 32,
+    "learning_rate": 0.0005,
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_train_samples_per_task": null,
+    "trainable_parameters": 300295
+  },
+  "sampleguard": {
+    "samples_per_task": 16,
+    "tau": 0.0,
+    "rho": 0.5,
+    "beta": 0.9,
+    "gamma": 1.0,
+    "mode": "hard",
+    "reference_source": "single_task_pretrain",
+    "calibration": {
+      "source": "single_task_pretrain_reference_gradients",
+      "pretrain_steps_per_task": 500,
+      "reference_steps_per_task": 80,
+      "batch_size": 32,
+      "max_train_samples_per_task": null,
+      "aligned_initialization": true,
+      "reference_norms": {
+        "mnli": {
+          "lora_A": 1.0198019742965698,
+          "lora_B": 0.5327773690223694
+        },
+        "qqp": {
+          "lora_A": 0.3163397014141083,
+          "lora_B": 0.16484826803207397
+        },
+        "sst2": {
+          "lora_A": 0.922209620475769,
+          "lora_B": 0.5063743591308594
+        }
+      }
+    },
+    "projection_ratio": 0.819625,
+    "conflicts_per_sample": 1.0570625,
+    "considered_samples": 96000
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.5276617422312787,
+      "f1": 0.0,
+      "primary": 0.5276617422312787,
+      "loss": 0.968919214103129,
+      "n_eval": 9815.0
+    },
+    "qqp": {
+      "accuracy": 0.6764283947563691,
+      "f1": 0.6665307162885546,
+      "primary": 0.6665307162885546,
+      "loss": 0.5383525920348077,
+      "n_eval": 40430.0
+    },
+    "sst2": {
+      "accuracy": 0.8153669724770642,
+      "f1": 0.0,
+      "primary": 0.8153669724770642,
+      "loss": 0.40455167634146555,
+      "n_eval": 872.0
+    }
+  },
+  "aggregate": {
+    "average_primary": 0.6698531436656325,
+    "worst_primary": 0.5276617422312787
+  },
+  "history": [
+    {
+      "step": 0,
+      "loss": 0.8397853175799052,
+      "task_losses": {
+        "mnli": 1.1091644763946533,
+        "qqp": 0.7104247212409973,
+        "sst2": 0.6997667551040649
+      },
+      "lr": 0.0004995,
+      "sampleguard_projection_ratio": 0.3333333333333333,
+      "sampleguard_conflicts_per_sample": 0.4479166666666667,
+      "sampleguard_samples": 96.0
+    },
+    {
+      "step": 100,
+      "loss": 0.81191486120224,
+      "task_losses": {
+        "mnli": 1.0054326057434082,
+        "qqp": 0.9811633229255676,
+        "sst2": 0.44914865493774414
+      },
+      "lr": 0.00044950000000000003,
+      "sampleguard_projection_ratio": 0.7601072607260726,
+      "sampleguard_conflicts_per_sample": 1.0114480198019802,
+      "sampleguard_samples": 9696.0
+    },
+    {
+      "step": 200,
+      "loss": 0.6530871291955312,
+      "task_losses": {
+        "mnli": 0.9820731282234192,
+        "qqp": 0.4714526832103729,
+        "sst2": 0.5057355761528015
+      },
+      "lr": 0.0003995,
+      "sampleguard_projection_ratio": 0.7973673300165838,
+      "sampleguard_conflicts_per_sample": 1.0491293532338308,
+      "sampleguard_samples": 19296.0
+    },
+    {
+      "step": 300,
+      "loss": 0.7410985032717387,
+      "task_losses": {
+        "mnli": 1.1069060564041138,
+        "qqp": 0.5761439204216003,
+        "sst2": 0.540245532989502
+      },
+      "lr": 0.0003495,
+      "sampleguard_projection_ratio": 0.8114271871539314,
+      "sampleguard_conflicts_per_sample": 1.0589354928017718,
+      "sampleguard_samples": 28896.0
+    },
+    {
+      "step": 400,
+      "loss": 0.6933627823988596,
+      "task_losses": {
+        "mnli": 1.0934057235717773,
+        "qqp": 0.5440009832382202,
+        "sst2": 0.4426816403865814
+      },
+      "lr": 0.0002995,
+      "sampleguard_projection_ratio": 0.817643391521197,
+      "sampleguard_conflicts_per_sample": 1.0633312551953449,
+      "sampleguard_samples": 38496.0
+    },
+    {
+      "step": 500,
+      "loss": 0.7211422920227051,
+      "task_losses": {
+        "mnli": 1.000086784362793,
+        "qqp": 0.5634878873825073,
+        "sst2": 0.5998522043228149
+      },
+      "lr": 0.0002495,
+      "sampleguard_projection_ratio": 0.8185088157019295,
+      "sampleguard_conflicts_per_sample": 1.062999001996008,
+      "sampleguard_samples": 48096.0
+    },
+    {
+      "step": 600,
+      "loss": 0.6813403765360514,
+      "task_losses": {
+        "mnli": 1.0380125045776367,
+        "qqp": 0.5041695237159729,
+        "sst2": 0.5018391013145447
+      },
+      "lr": 0.00019950000000000002,
+      "sampleguard_projection_ratio": 0.8183409595119245,
+      "sampleguard_conflicts_per_sample": 1.062829312257349,
+      "sampleguard_samples": 57696.0
+    },
+    {
+      "step": 700,
+      "loss": 0.8421710332234701,
+      "task_losses": {
+        "mnli": 1.0571694374084473,
+        "qqp": 0.5605546832084656,
+        "sst2": 0.9087889790534973
+      },
+      "lr": 0.0001495,
+      "sampleguard_projection_ratio": 0.8172996909177366,
+      "sampleguard_conflicts_per_sample": 1.0598549690917736,
+      "sampleguard_samples": 67296.0
+    },
+    {
+      "step": 800,
+      "loss": 0.6022725204626719,
+      "task_losses": {
+        "mnli": 1.0023154020309448,
+        "qqp": 0.5003528594970703,
+        "sst2": 0.3041492998600006
+      },
+      "lr": 9.95e-05,
+      "sampleguard_projection_ratio": 0.8176888264669163,
+      "sampleguard_conflicts_per_sample": 1.0566609446525177,
+      "sampleguard_samples": 76896.0
+    },
+    {
+      "step": 900,
+      "loss": 0.6945682565371195,
+      "task_losses": {
+        "mnli": 0.992285430431366,
+        "qqp": 0.5630302429199219,
+        "sst2": 0.5283890962600708
+      },
+      "lr": 4.9500000000000004e-05,
+      "sampleguard_projection_ratio": 0.8194251757306696,
+      "sampleguard_conflicts_per_sample": 1.0578755086940437,
+      "sampleguard_samples": 86496.0
+    },
+    {
+      "step": 999,
+      "loss": 0.7048657536506653,
+      "task_losses": {
+        "mnli": 1.0771896839141846,
+        "qqp": 0.4775267243385315,
+        "sst2": 0.5598808526992798
+      },
+      "lr": 0.0,
+      "sampleguard_projection_ratio": 0.819625,
+      "sampleguard_conflicts_per_sample": 1.0570625,
+      "sampleguard_samples": 96000.0
+    }
+  ]
+}

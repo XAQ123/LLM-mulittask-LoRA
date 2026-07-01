@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{SampleGuard-LoRA: Sample-wise Conflict Attribution and Guarded Projection for Multi-Task LLM Adaptation}
+\author{Anonymous Authors}
+\date{}
+
+\newcommand{\sg}{\textsc{SampleGuard-LoRA}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-task instruction tuning with a shared LoRA adapter is parameter efficient,
+but it often suffers from negative transfer: updates induced by one task can
+degrade another task. Existing gradient surgery methods mainly operate on
+task-level gradients, and recent LoRA-specific methods project conflicting task
+gradients in the low-rank adapter space. This paper proposes \sg{}, a
+sample-wise alternative. \sg{} attributes cross-task interference to individual
+training examples by comparing each example's LoRA gradient with task reference
+gradients. When an example is predicted to harm a protected task, \sg{} projects
+only the harmful component of that example's adapter update while preserving its
+useful alignment with the source task. The method is designed for LoRA/QLoRA
+fine-tuning of large language models, where per-example gradients over adapter
+parameters are tractable. We outline experiments on GLUE/SuperGLUE-style
+instruction tasks and Super-NaturalInstructions with 7B backbones, comparing
+against vanilla multi-task LoRA, PCGrad, CAGrad, MGDA, GradNorm, adapter merging,
+and Ortho-LoRA. This draft states the method and experimental protocol; final
+claims require empirical validation.
+\end{abstract}
+
+\section{Introduction}
+
+Large language models (LLMs) are increasingly adapted to many downstream tasks
+through parameter-efficient fine-tuning. LoRA~\citep{hu2021lora} is especially
+attractive because it freezes the backbone and learns low-rank adapter matrices,
+making it possible to deploy one compact adapter instead of a fully fine-tuned
+model per task. In multi-task instruction tuning, however, sharing one adapter
+across heterogeneous tasks can cause negative transfer: examples from one task
+may push the adapter in directions that harm another task.
+
+This optimization issue is not new. Classical multi-task learning work has
+studied gradient imbalance and gradient conflict through methods such as
+GradNorm~\citep{chen2018gradnorm}, MGDA~\citep{sener2018multi}, PCGrad
+~\citep{yu2020gradient}, and CAGrad~\citep{liu2021conflict}. Yet applying these
+methods directly to LLM adapter tuning leaves two gaps. First, task-level
+gradients can obscure the fact that only a subset of examples may be harmful.
+Second, LoRA introduces a structured low-rank update, so the geometry of
+projection matters.
+
+Recent work has made this tension explicit. Ortho-LoRA~\citep{yang2026ortholora}
+projects conflicting task gradients within the LoRA subspace and demonstrates
+that LoRA's low-rank bottleneck can exacerbate multi-task interference. This
+paper therefore does not claim task-level LoRA projection as new. Instead, we
+ask a finer question:
+
+\begin{quote}
+Can we identify harmful examples within a source task and correct only their
+interfering update components, while retaining their useful contribution to the
+source task?
+\end{quote}
+
+We propose \sg{}, a sample-wise conflict attribution and guarded projection
+method for multi-task LoRA/QLoRA fine-tuning. \sg{} maintains task reference
+gradients over the trainable adapter parameters. For each training example, it
+measures the cosine similarity between the example gradient and each task
+reference gradient. If the example gradient is negatively aligned with a
+protected task, \sg{} applies a constrained projection that removes the harmful
+component while preserving alignment with the example's source task.
+
+The intended contributions are:
+\begin{itemize}
+    \item A sample-level conflict attribution framework for multi-task LoRA
+    adaptation of LLMs.
+    \item A task-conditioned guarded projection that mitigates harmful
+    cross-task interference without discarding the source-task signal.
+    \item A LoRA-aware analysis comparing parameter-space projection with
+    induced weight-update projection.
+    \item Diagnostics for understanding which tasks and examples drive negative
+    transfer.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Parameter-efficient adaptation.}
+LoRA~\citep{hu2021lora} parameterizes an update to a frozen weight matrix as a
+low-rank product, substantially reducing trainable parameters. This makes LoRA a
+natural substrate for multi-task LLM adaptation, but the same low-rank bottleneck
+can force unrelated tasks to compete for limited adapter capacity.
+
+\paragraph{Gradient conflict in multi-task learning.}
+GradNorm~\citep{chen2018gradnorm} balances task training rates through gradient
+normalization. MGDA~\citep{sener2018multi} formulates multi-task learning as
+multi-objective optimization. PCGrad~\citep{yu2020gradient} projects away
+conflicting components when task gradients have negative inner products.
+CAGrad~\citep{liu2021conflict} computes a conflict-averse update direction.
+These methods provide strong baselines but typically operate on task-level
+gradients rather than individual examples.
+
+\paragraph{Multi-task instruction tuning.}
+FLAN~\citep{wei2021flan}, T0/P3~\citep{sanh2021t0}, the Flan
+Collection~\citep{longpre2023flan}, and
+Super-NaturalInstructions~\citep{wang2022superni} show that multi-task
+instruction tuning can improve zero-shot task generalization. They also create
+the practical setting in which task mixtures, task balance, and task conflict
+matter.
+
+\paragraph{Training data attribution.}
+Influence functions~\citep{koh2017influence}, TracIn~\citep{pruthi2020tracin},
+and TRAK~\citep{park2023trak} estimate how training examples influence model
+behavior. \sg{} borrows the idea of comparing example gradients with target
+gradients, but uses it online to modify adapter updates rather than only for
+post-hoc explanation.
+
+\paragraph{Gradient-based instruction data selection.}
+Recent instruction tuning work has used per-example gradient features for
+targeted data selection. LESS~\citep{xia2024less} performs low-rank gradient
+similarity search to select influential instruction data. GIST~\citep{min2026gist}
+argues that LoRA/PEFT induces coupled optimization geometry and scores examples
+through subspace alignment. GRADFILTERING~\citep{yuan2026gradfiltering} uses
+uncertainty-aware gradient signal-to-noise utility. These methods are important
+baselines for \sg{}, but they primarily select or filter data offline, whereas
+\sg{} performs online sample-to-task conflict correction during multi-task
+training.
+
+\paragraph{LoRA-specific multi-task conflict mitigation.}
+Ortho-LoRA~\citep{yang2026ortholora} is the closest prior work. It projects
+conflicting task gradients in a LoRA-specific subspace. \sg{} is complementary:
+it moves the intervention from task-level averages to individual examples and
+adds a source-task preservation constraint.
+
+\paragraph{Multi-task LLM adaptation.}
+MeTA-LoRA~\citep{cheng2025metalora} studies data-efficient multi-task LoRA
+adaptation through task-specific adapters and shared adapter updates. MaZO
+~\citep{zhang2025mazo} explores multi-task LLM fine-tuning under zeroth-order
+optimization with parameter masks. These works broaden the baseline landscape
+beyond classical gradient surgery.
+
+\section{Method}
+
+\subsection{Setup}
+
+Let $\mathcal{D}_1,\ldots,\mathcal{D}_K$ be $K$ task datasets. For a frozen LLM
+with pretrained weights $\theta_0$, LoRA replaces a weight matrix $W_l^0$ in
+layer $l$ with
+\begin{equation}
+    W_l = W_l^0 + \frac{\alpha}{r} B_l A_l,
+\end{equation}
+where $A_l \in \mathbb{R}^{r \times d}$ and $B_l \in \mathbb{R}^{m \times r}$.
+Only LoRA parameters $\theta_L = \{A_l, B_l\}_l$ are trained. For an example
+$i$ from task $s(i)$, define the per-example LoRA gradient
+\begin{equation}
+    \vect{g}_i = \nabla_{\theta_L} \ell_i(\theta_L).
+\end{equation}
+
+\subsection{Task Reference Gradients}
+
+For each task $t$, \sg{} maintains an exponential moving average of adapter
+gradients:
+\begin{equation}
+    \vect{m}_t \leftarrow \beta \vect{m}_t +
+    (1-\beta) \frac{1}{|\mathcal{B}_t|}\sum_{j \in \mathcal{B}_t}\vect{g}_j.
+\end{equation}
+The normalized reference is
+\begin{equation}
+    \vect{q}_t = \frac{\vect{m}_t}{\|\vect{m}_t\|_2 + \epsilon}.
+\end{equation}
+
+\subsection{Sample-wise Conflict Attribution}
+
+The conflict score between example $i$ and task $t$ is
+\begin{equation}
+    c(i,t) =
+    \frac{\langle \vect{g}_i, \vect{m}_t\rangle}
+    {\|\vect{g}_i\|_2 \|\vect{m}_t\|_2 + \epsilon}.
+\end{equation}
+For an example from source task $s$, the protected conflict set is
+\begin{equation}
+    \mathcal{C}_i = \{u \ne s : c(i,u) < -\tau\},
+\end{equation}
+where $\tau \ge 0$ controls how aggressively \sg{} intervenes.
+
+\subsection{Guarded Projection}
+
+\sg{} computes a corrected example gradient $\vect{h}_i$ by solving
+\begin{align}
+    \min_{\vect{h}} \quad & \|\vect{h}-\vect{g}_i\|_2^2 \\
+    \text{s.t.}\quad
+    & \langle \vect{h}, \vect{q}_u\rangle \ge -\epsilon_u,
+      \quad \forall u \in \mathcal{C}_i, \\
+    & \langle \vect{h}, \vect{q}_s\rangle \ge
+      \rho \max(\langle \vect{g}_i,\vect{q}_s\rangle,0).
+\end{align}
+The first constraint prevents the example from continuing to move against
+protected tasks. The second constraint preserves a fraction $\rho$ of the
+example's useful source-task direction when that direction is positive.
+
+When there is a single protected task $u$, the hard projection has a simple
+closed form:
+\begin{equation}
+    \vect{h}_i =
+    \vect{g}_i -
+    \frac{\min(\langle \vect{g}_i,\vect{q}_u\rangle+\epsilon_u,0)}
+    {\|\vect{q}_u\|_2^2 + \epsilon}
+    \vect{q}_u.
+\end{equation}
+For multiple protected tasks, the projection can be solved in the low-dimensional
+constraint space. A soft variant uses
+\begin{equation}
+    \vect{h}_i =
+    \vect{g}_i -
+    \gamma \sum_{u\in\mathcal{C}_i}
+    \min(\langle \vect{g}_i,\vect{q}_u\rangle,0)\vect{q}_u,
+\end{equation}
+with $\gamma \in [0,1]$.
+
+\subsection{Projection Spaces}
+
+The simplest implementation concatenates gradients of all trainable LoRA
+parameters:
+\begin{equation}
+    \vect{g}_i =
+    \mathrm{concat}_l(\mathrm{vec}(\nabla_{A_l}\ell_i),
+    \mathrm{vec}(\nabla_{B_l}\ell_i)).
+\end{equation}
+However, LoRA has a bilinear parameterization. The same update $BA$ can be
+represented by rescaled factors, which can affect parameter-space geometry.
+Therefore, we also evaluate an induced weight-update representation:
+\begin{equation}
+    \Delta W_l(i) \approx B_l \Delta A_l(i) + \Delta B_l(i) A_l.
+\end{equation}
+This ablation tests whether projection in the effective update space is more
+stable than direct projection over $A_l$ and $B_l$.
+
+\subsection{Training Procedure}
+
+At each training step:
+\begin{enumerate}
+    \item Sample a mixed multi-task mini-batch.
+    \item Compute per-example gradients over LoRA parameters.
+    \item Update task reference gradients.
+    \item Detect harmful sample-to-task conflicts.
+    \item Project only conflicting example gradients.
+    \item Average corrected gradients and update LoRA parameters.
+    \item Log conflict rates, projection norms, and task-pair conflict matrices.
+\end{enumerate}
+
+\section{Experiments}
+
+\subsection{Datasets}
+
+We propose two tiers of experiments. The controlled tier uses instruction-format
+GLUE/SuperGLUE tasks such as SST-2, QQP, MRPC, MNLI, QNLI, RTE, BoolQ, CB, and
+WiC. The main tier uses Super-NaturalInstructions with 8, 16, and 32 task
+subsets, plus held-out SuperNI tasks for task generalization. BBH or MMLU
+subsets can be used as out-of-distribution evaluation rather than training data.
+
+\subsection{Models}
+
+The debugging stage uses T5-base, OPT-1.3B, or TinyLlama-1.1B with LoRA. The
+main stage uses LLaMA2-7B or Mistral-7B with QLoRA. LoRA is applied to attention
+projection matrices by default, with an ablation that also adapts MLP
+projections.
+
+\subsection{Baselines}
+
+Baselines include single-task LoRA, vanilla multi-task LoRA, task-balanced LoRA,
+GradNorm, MGDA, PCGrad, CAGrad, Ortho-LoRA, MeTA-LoRA-style multi-task
+adaptation, and separate LoRA adapters followed by adapter merging. We also
+compare against LESS/GIST-style sample filtering and sample reweighting based on
+gradient similarity.
+
+\subsection{Metrics}
+
+We report average task score, worst-task score, negative transfer rate, and the
+percentage of tasks improved over vanilla LoRA. Diagnostics include sample
+conflict rate, projection ratio, projection norm ratio, task-pair conflict
+matrices, and cosine distributions before and after projection. Efficiency is
+measured by memory and wall-clock overhead.
+
+\section{Expected Outcomes and Risks}
+
+The main hypothesis is that sample-wise guarded projection improves worst-task
+performance and reduces negative transfer more effectively than task-level
+projection. The strongest evidence would be an improvement over Ortho-LoRA under
+the same LoRA rank and backbone.
+
+The major risks are computational overhead, noisy per-example gradients,
+over-projection, and weak novelty if the method is evaluated only as a minor
+variant of task-level gradient surgery. To address these risks, the final paper
+must include direct Ortho-LoRA comparison, sample-level diagnostics, and ablation
+showing that source-task preservation and EMA references matter.
+
+\section{Conclusion}
+
+\sg{} reframes multi-task LoRA interference from a task-level problem to a
+sample-level one. By attributing harmful cross-task effects to individual
+examples and correcting only the harmful components of their adapter gradients,
+the method aims to reduce negative transfer while preserving useful task-specific
+learning. This draft provides the technical plan and evaluation protocol; final
+scientific claims depend on experimental results.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

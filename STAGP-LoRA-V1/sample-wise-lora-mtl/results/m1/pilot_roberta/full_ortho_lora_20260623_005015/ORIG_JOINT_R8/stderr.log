@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Map:   0%|          | 0/256 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 256/256 [00:00<00:00, 13855.45 examples/s]
+Map:   0%|          | 0/128 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 128/128 [00:00<00:00, 9143.05 examples/s]
+Map:   0%|          | 0/256 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 256/256 [00:00<00:00, 17062.75 examples/s]
+Map:   0%|          | 0/128 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 128/128 [00:00<00:00, 8531.24 examples/s]
+Map:   0%|          | 0/256 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 256/256 [00:00<00:00, 19687.60 examples/s]
+Map:   0%|          | 0/128 [00:00<?, ? examples/s]Map: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 128/128 [00:00<00:00, 10664.05 examples/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 197/197 [00:00<00:00, 13130.53it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+joint:train:   0%|          | 0/20 [00:00<?, ?it/s]joint:train:   0%|          | 0/20 [00:00<?, ?it/s, loss=0.8075, lr=4.75e-04]joint:train:   5%|¨„         | 1/20 [00:00<00:06,  2.91it/s, loss=0.8075, lr=4.75e-04]joint:train:  15%|¨€¨„        | 3/20 [00:00<00:02,  7.09it/s, loss=0.8075, lr=4.75e-04]joint:train:  25%|¨€¨€¨„       | 5/20 [00:00<00:01,  9.52it/s, loss=0.8075, lr=4.75e-04]joint:train:  25%|¨€¨€¨„       | 5/20 [00:00<00:01,  9.52it/s, loss=0.8807, lr=3.50e-04]joint:train:  35%|¨€¨€¨€¨„      | 7/20 [00:00<00:01, 10.84it/s, loss=0.8807, lr=3.50e-04]joint:train:  45%|¨€¨€¨€¨€¨„     | 9/20 [00:00<00:00, 12.41it/s, loss=0.8807, lr=3.50e-04]joint:train:  45%|¨€¨€¨€¨€¨„     | 9/20 [00:01<00:00, 12.41it/s, loss=0.8124, lr=2.25e-04]joint:train:  55%|¨€¨€¨€¨€¨€¨„    | 11/20 [00:01<00:00, 13.91it/s, loss=0.8124, lr=2.25e-04]joint:train:  65%|¨€¨€¨€¨€¨€¨€¨„   | 13/20 [00:01<00:00, 14.51it/s, loss=0.8124, lr=2.25e-04]joint:train:  75%|¨€¨€¨€¨€¨€¨€¨€¨„  | 15/20 [00:01<00:00, 14.63it/s, loss=0.8124, lr=2.25e-04]joint:train:  75%|¨€¨€¨€¨€¨€¨€¨€¨„  | 15/20 [00:01<00:00, 14.63it/s, loss=0.8997, lr=1.00e-04]joint:train:  85%|¨€¨€¨€¨€¨€¨€¨€¨€¨„ | 17/20 [00:01<00:00, 14.65it/s, loss=0.8997, lr=1.00e-04]joint:train:  95%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨„| 19/20 [00:01<00:00, 15.08it/s, loss=0.8997, lr=1.00e-04]joint:train:  95%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨„| 19/20 [00:01<00:00, 15.08it/s, loss=0.7840, lr=0.00e+00]joint:train: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 20/20 [00:01<00:00, 12.52it/s, loss=0.7840, lr=0.00e+00]

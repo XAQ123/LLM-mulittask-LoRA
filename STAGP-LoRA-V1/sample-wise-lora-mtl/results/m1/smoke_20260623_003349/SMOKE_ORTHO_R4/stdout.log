@@ -1,0 +1,30 @@
+{
+  "aggregate": {
+    "average_primary": 0.3878968253968254,
+    "worst_primary": 0.25
+  },
+  "metrics": {
+    "mnli": {
+      "accuracy": 0.25,
+      "f1": 0.0,
+      "primary": 0.25,
+      "loss": 1.2930265665054321,
+      "n_eval": 32.0
+    },
+    "qqp": {
+      "accuracy": 0.3125,
+      "f1": 0.47619047619047616,
+      "primary": 0.47619047619047616,
+      "loss": 0.7089990228414536,
+      "n_eval": 32.0
+    },
+    "sst2": {
+      "accuracy": 0.4375,
+      "f1": 0.0,
+      "primary": 0.4375,
+      "loss": 0.9593135416507721,
+      "n_eval": 32.0
+    }
+  }
+}
+Wrote F:\skills°²×°\sample-wise-lora-mtl\results\m1\smoke_20260623_003349\SMOKE_ORTHO_R4\metrics.json

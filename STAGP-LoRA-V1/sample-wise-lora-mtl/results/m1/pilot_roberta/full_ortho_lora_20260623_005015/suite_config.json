@@ -1,0 +1,64 @@
+{
+  "suite": "full_ortho_lora",
+  "model_name": "roberta-base",
+  "output_root": "results\\m1\\pilot_roberta",
+  "seed": 0,
+  "epochs": 1,
+  "steps_per_epoch": 20,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "max_length": 128,
+  "max_train_samples_per_task": 256,
+  "max_eval_samples_per_task": 128,
+  "learning_rate": 0.0005,
+  "lora_alpha": 16,
+  "lora_dropout": 0.1,
+  "ranks": [
+    8
+  ],
+  "include_single": false,
+  "include_pcgrad": false,
+  "include_sampleguard": true,
+  "sampleguard_samples_per_task": 4,
+  "sampleguard_beta": 0.9,
+  "sampleguard_tau": 0.0,
+  "sampleguard_rho": 0.5,
+  "sampleguard_gamma": 1.0,
+  "sampleguard_mode": "hard",
+  "stop_on_failure": false,
+  "dry_run": false,
+  "log_every": 5,
+  "cpu": false,
+  "runs": [
+    {
+      "run_id": "ORIG_JOINT_R8",
+      "method": "joint",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "ORIG_ORTHO_R8",
+      "method": "ortho_lora",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    },
+    {
+      "run_id": "OURS_SAMPLEGUARD_R8",
+      "method": "sampleguard",
+      "tasks": [
+        "mnli",
+        "qqp",
+        "sst2"
+      ],
+      "rank": 8
+    }
+  ]
+}

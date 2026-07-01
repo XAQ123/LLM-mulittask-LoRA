@@ -1,0 +1,11 @@
+﻿{
+    "timestamp":  "2026-06-23T00:52:56",
+    "process_id":  41596,
+    "python":  "C:\\Users\\22156\\Miniconda3\\envs\\llama\\python.exe",
+    "working_directory":  "F:\\skills安装\\sample-wise-lora-mtl",
+    "output_root":  "F:\\skills安装\\sample-wise-lora-mtl\\results\\m1\\full_background_20260623_005256",
+    "stdout":  "F:\\skills安装\\sample-wise-lora-mtl\\results\\m1\\full_background_20260623_005256\\launcher_stdout.log",
+    "stderr":  "F:\\skills安装\\sample-wise-lora-mtl\\results\\m1\\full_background_20260623_005256\\launcher_stderr.log",
+    "command":  "C:\\Users\\22156\\Miniconda3\\envs\\llama\\python.exe experiments\\m1\\run_ortho_lora_suite.py --suite full_ortho_lora --model-name roberta-base --epochs 10 --batch-size 32 --eval-batch-size 64 --seed 0 --ranks 4 8 16 32 --sampleguard-samples-per-task 32 --output-root F:\\skills安装\\sample-wise-lora-mtl\\results\\m1\\full_background_20260623_005256 --stop-on-failure",
+    "note":  "Full Ortho-LoRA reproduction launched in background. stop-on-failure is enabled."
+}
